@@ -24,35 +24,18 @@ public class CHCFakepixel {
 
         if (event.getSide() == Side.CLIENT) {
 
-            // Register waypoint renderer
-            MinecraftForge.EVENT_BUS.register(
-                new CHCWaypoint()
-            );
+            MinecraftForge.EVENT_BUS.register(new CHCWaypoint());
+            MinecraftForge.EVENT_BUS.register(new CHCHUD());
 
-            // Register commands
-            ClientCommandHandler.instance.registerCommand(
-                new CHCCommand("chc")
-            );
+            String[] commands = {
+                "chc", "tb1", "tb2", "tsv", "tsh", "tr"
+            };
 
-            ClientCommandHandler.instance.registerCommand(
-                new CHCCommand("tb1")
-            );
-
-            ClientCommandHandler.instance.registerCommand(
-                new CHCCommand("tb2")
-            );
-
-            ClientCommandHandler.instance.registerCommand(
-                new CHCCommand("tsv")
-            );
-
-            ClientCommandHandler.instance.registerCommand(
-                new CHCCommand("tsh")
-            );
-
-            ClientCommandHandler.instance.registerCommand(
-                new CHCCommand("tr")
-            );
+            for (String command : commands) {
+                ClientCommandHandler.instance.registerCommand(
+                    new CHCCommand(command)
+                );
+            }
         }
     }
 }
