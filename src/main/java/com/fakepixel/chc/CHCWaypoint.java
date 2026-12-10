@@ -2,7 +2,7 @@
 package com.fakepixel.chc;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.RenderManager;
+import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.WorldRenderer;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
