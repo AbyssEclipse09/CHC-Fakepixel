@@ -3,6 +3,9 @@ package com.fakepixel.chc;
 
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
+import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.client.ClientCommandHandler;
 
 @Mod(
     modid = CHCFakepixel.MODID,
@@ -18,6 +21,25 @@ public class CHCFakepixel {
 
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
-        // Commands and client features will be registered in later steps.
+        if (event.getSide() == Side.CLIENT) {
+            ClientCommandHandler.instance.registerCommand(
+                new CHCCommand("chc")
+            );
+            ClientCommandHandler.instance.registerCommand(
+                new CHCCommand("tb1")
+            );
+            ClientCommandHandler.instance.registerCommand(
+                new CHCCommand("tb2")
+            );
+            ClientCommandHandler.instance.registerCommand(
+                new CHCCommand("tsv")
+            );
+            ClientCommandHandler.instance.registerCommand(
+                new CHCCommand("tsh")
+            );
+            ClientCommandHandler.instance.registerCommand(
+                new CHCCommand("tr")
+            );
+        }
     }
 }
