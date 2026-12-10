@@ -4,8 +4,8 @@ package com.fakepixel.chc;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.client.ClientCommandHandler;
+import net.minecraftforge.common.MinecraftForge;
 
 @Mod(
     modid = CHCFakepixel.MODID,
@@ -21,22 +21,35 @@ public class CHCFakepixel {
 
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
+
         if (event.getSide() == Side.CLIENT) {
+
+            // Register waypoint renderer
+            MinecraftForge.EVENT_BUS.register(
+                new CHCWaypoint()
+            );
+
+            // Register commands
             ClientCommandHandler.instance.registerCommand(
                 new CHCCommand("chc")
             );
+
             ClientCommandHandler.instance.registerCommand(
                 new CHCCommand("tb1")
             );
+
             ClientCommandHandler.instance.registerCommand(
                 new CHCCommand("tb2")
             );
+
             ClientCommandHandler.instance.registerCommand(
                 new CHCCommand("tsv")
             );
+
             ClientCommandHandler.instance.registerCommand(
                 new CHCCommand("tsh")
             );
+
             ClientCommandHandler.instance.registerCommand(
                 new CHCCommand("tr")
             );
