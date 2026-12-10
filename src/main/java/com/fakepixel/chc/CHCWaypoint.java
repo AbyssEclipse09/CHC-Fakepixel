@@ -2,7 +2,6 @@
 package com.fakepixel.chc;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.RenderGlobal;
 import net.minecraft.client.renderer.RenderManager;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.WorldRenderer;
@@ -14,10 +13,12 @@ import org.lwjgl.opengl.GL11;
 
 public class CHCWaypoint {
 
+    public static boolean enabled = true;
+
     @SubscribeEvent
     public void onRenderWorld(RenderWorldLastEvent event) {
 
-        if (CHCState.result == null) return;
+        if (!enabled || CHCState.result == null) return;
 
         Minecraft mc = Minecraft.getMinecraft();
 
@@ -42,17 +43,8 @@ public class CHCWaypoint {
 
         GL11.glDepthMask(false);
 
-        drawBeam(
-            x, z, yBottom, yTop,
-            renderManager,
-            0.45, 0.25F
-        );
-
-        drawBeam(
-            x, z, yBottom, yTop,
-            renderManager,
-            0.12, 0.85F
-        );
+        drawBeam(x, z, yBottom, yTop, renderManager, 0.45, 0.25F);
+        drawBeam(x, z, yBottom, yTop, renderManager, 0.12, 0.85F);
 
         GL11.glDepthMask(true);
         GL11.glEnable(GL11.GL_CULL_FACE);
@@ -73,18 +65,13 @@ public class CHCWaypoint {
         float alpha
     ) {
 
-        double x0 = x - width;
-        double x1 = x + width;
-        double z0 = z - width;
-        double z1 = z + width;
+        double x0 = x - width - rm.viewerPosX;
+        double x1 = x + width - rm.viewerPosX;
+        double z0 = z - width - rm.viewerPosZ;
+        double z1 = z + width - rm.viewerPosZ;
 
         double y0 = bottom - rm.viewerPosY;
         double y1 = top - rm.viewerPosY;
-
-        x0 -= rm.viewerPosX;
-        x1 -= rm.viewerPosX;
-        z0 -= rm.viewerPosZ;
-        z1 -= rm.viewerPosZ;
 
         Tessellator tess = Tessellator.getInstance();
         WorldRenderer wr = tess.getWorldRenderer();
