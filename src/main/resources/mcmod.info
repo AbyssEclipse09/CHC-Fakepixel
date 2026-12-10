@@ -1,1 +1,16 @@
 
+[
+  {
+    "modid": "chcfakepixel",
+    "name": "CHC [Fakepixel]",
+    "description": "Crystal Hollows Companion for Fakepixel SkyBlock",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "authorList": ["CHC Team"],
+    "credits": "Made for Fakepixel SkyBlock",
+    "url": "",
+    "updateUrl": "",
+    "screenshots": [],
+    "dependencies": []
+  }
+]
